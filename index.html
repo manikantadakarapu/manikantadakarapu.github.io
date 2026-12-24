@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veera Manikanta Sai Dakarapu | Cloud and Platform Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Fira+Code&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a1020;--card:#131c33;--text:#e8eeff;--muted:#9fadcc;--a:#38e1ff;--b:#a77bff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--text);font:1rem/1.6 'Space Grotesk',system-ui,sans-serif;background:var(--bg) radial-gradient(500px at var(--x,50%) var(--y,20%),#38e1ff1f,transparent 70%) fixed}
+main{max-width:62rem;margin:auto;padding:0 1.25rem 3rem}
+a{color:var(--a)}nav{display:flex;gap:1.25rem;flex-wrap:wrap;padding:1rem 0}
+h1{font-size:clamp(2.2rem,7vw,4.2rem);line-height:1.1;margin:2.5rem 0 1rem;background:linear-gradient(90deg,var(--a),var(--b),var(--a));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:200%}}
+.term{background:#050913;border:1px solid #2a3a66;border-radius:12px;padding:1rem;font-family:'Fira Code',monospace;min-height:5.5rem;box-shadow:0 0 40px #a77bff33;overflow-wrap:anywhere}
+.term b{color:var(--a)}
+h2{margin:4rem 0 1.25rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
+.card{background:var(--card);border:1px solid #26355c;border-radius:14px;padding:1.25rem;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-6px);border-color:var(--a)}
+button{font:inherit;color:var(--text);background:var(--card);border:1px solid #334673;border-radius:99px;padding:.4rem 1rem;cursor:pointer}
+button[aria-pressed=true]{background:var(--a);color:#04121a;border-color:var(--a)}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
+.chip{border:1px solid var(--b);border-radius:8px;padding:.3rem .7rem}
+.num{font-size:2.5rem;font-weight:700;color:var(--a)}.muted{color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="root"><main><h1>Veera Manikanta Sai Dakarapu</h1><p>Cloud and Platform Engineer. <a href="https://github.com/manikantadakarapu">GitHub</a></p></main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+const {useState,useEffect,createElement:h}=React;
+const skills={Cloud:['AWS','Azure','Google Cloud'],'IaC and CI/CD':['Terraform','GitHub Actions','Jenkins','Argo CD'],Containers:['Docker','Kubernetes','EKS','Helm','kind'],Observability:['CloudWatch','Azure Monitor','Grafana','Dynatrace','Tempo','KQL'],Code:['Python','Bash','PowerShell','PostgreSQL','MongoDB']};
+const commands=['terraform apply','kubectl get pods','git push origin main','az monitor log-analytics query'];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function Terminal(){
+  const [s,set]=useState({i:0,n:calm?99:0});
+  useEffect(()=>{if(calm)return;const c=commands[s.i];
+    const t=setTimeout(()=>set(s.n<c.length?{i:s.i,n:s.n+1}:{i:(s.i+1)%commands.length,n:0}),s.n<c.length?70:1600);
+    return()=>clearTimeout(t)},[s]);
+  return h('div',{className:'term','aria-hidden':true},h('div',null,h('b',null,'veera@cloud:~$ '),commands[s.i].slice(0,s.n),'▌'));
+}
+function Stat({to,label}){
+  const [v,set]=useState(calm?to:0);
+  useEffect(()=>{if(v<to){const t=setTimeout(()=>set(v+1),25);return()=>clearTimeout(t)}},[v]);
+  return h('div',{className:'card'},h('div',{className:'num'},v+'%'),label);
+}
+const card=(title,meta,text,link)=>h('article',{className:'card',key:title},h('h3',null,title),h('p',{className:'muted'},meta),h('p',null,text),link&&h('a',{href:link},'View the code'));
+function App(){
+  const [tab,setTab]=useState('Cloud');
+  return h('main',null,
+    h('nav',null,['Impact','Skills','Experience','Projects','Contact'].map(n=>h('a',{key:n,href:'#'+n.toLowerCase()},n))),
+    h('h1',null,'Veera Manikanta Sai Dakarapu'),
+    h('p',null,'Cloud and Platform Engineer in Visakhapatnam, with 4+ years across AWS and Azure.'),
+    h(Terminal),
+    h('h2',{id:'impact'},'Impact on AWS work'),
+    h('div',{className:'grid'},h(Stat,{to:45,label:'contribution to less unplanned downtime'}),h(Stat,{to:30,label:'contribution to lower infrastructure costs'}),h(Stat,{to:25,label:'lower latency on critical workloads'})),
+    h('h2',{id:'skills'},'Skills'),
+    h('div',{className:'row'},Object.keys(skills).map(k=>h('button',{key:k,'aria-pressed':k===tab,onClick:()=>setTab(k)},k))),
+    h('div',{className:'row'},skills[tab].map(s=>h('span',{className:'chip',key:s},s))),
+    h('h2',{id:'experience'},'Experience'),
+    h('div',{className:'grid'},
+      card('Azure Support Engineer','Miracle Software Systems, Feb 2024 to present','Azure platform operations, integration support, root-cause analysis and observability.'),
+      card('AWS Cloud Engineer','Miracle Software Systems, Aug 2022 to Feb 2024','Highly available infrastructure, cost optimization, VPC networking and Terraform.')),
+    h('h2',{id:'projects'},'Projects'),
+    h('div',{className:'grid'},
+      card('Multi-Cloud AI Cost Detector','Personal project, in development','Brings cloud billing data into one view with FastAPI, Next.js and PostgreSQL.','https://github.com/manikantadakarapu/multi-cloud-ai-cost-detector'),
+      card('Kubernetes practice','Hands-on learning','Google Online Boutique on a local kind cluster: deployments and troubleshooting.')),
+    h('h2',null,'Certification and education'),
+    h('p',null,'Google Cloud Certified, Associate Cloud Engineer'),
+    h('p',null,'B.Tech, Mechanical Engineering, Pydah College of Engineering (JNTUK), 2019 to 2022'),
+    h('p',null,'Diploma in Mechanical Engineering, Govt. Polytechnic, Pentapadu, 2016 to 2019'),
+    h('h2',{id:'contact'},'Contact'),
+    h('p',null,h('a',{href:'mailto:vmsd178@gmail.com'},'vmsd178@gmail.com'),' | ',h('a',{href:'https://linkedin.com/in/veera-manikanta-sai-dakarapu-53318524a'},'LinkedIn'),' | ',h('a',{href:'https://github.com/manikantadakarapu'},'GitHub')));
+}
+addEventListener('pointermove',e=>{const s=document.body.style;s.setProperty('--x',e.clientX+'px');s.setProperty('--y',e.clientY+'px')});
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
+</body>
+</html>
